@@ -177,10 +177,3 @@ AI coding assistance was used throughout scaffolding, boilerplate generation (Ex
 | WebSocket load testing | Measuring pure server fan-out delay separately from cross-region Atlas transaction commit latency. | Authored `tests/load/wsLoadTest.js` and `hub.js` timestamping. | Initial live Atlas run showed `2291 ms` max because `committedAt` included DB commit time; added `broadcastAt` right before serialization and verified `14 ms` max fan-out latency. |
 | Initial page load scalability | Avoiding downloading 600+ historical balls (`336 KB`) on every initial browser open as the demo match runs indefinitely. | Identified unbounded `since=0` fetch in `MatchContext.jsx`. | Changed initial load to fetch `match` first and request `since = lastSeq - 60`, cutting initial payload by 90% (`336 KB` to `33.5 KB`) while keeping `/balls?since=0` untruncated. |
 
-## Known limitations
-
-- **Not yet publicly deployed or pushed to GitHub:** Live Vercel/Render URLs, public incognito verification, and GitHub repo visibility/creation history remain pending manual setup.
-- **Groq free-tier rate limits:** Continuous 3-second simulator traffic can exhaust free-tier token limits (`429`); when in cooldown, commentary switches to deterministic fallback lines (`source: 'fallback'`) and fan chat intentionally fails closed (`503`).
-- **Frontend automated component tests:** Verified via ESLint (`0` errors/warnings), Vite production build, and live API/WS checks rather than an automated React Testing Library suite.
-- **Single-instance runtime:** `server.js` runs in single-process mode (`scalingBus.js` Redis horizontal scaling is an untested-against-live-Redis adapter; Bonus 2 Web Push notifications are not implemented).
-- **Credential rotation recommended:** Any MongoDB, Groq, or admin credentials shared during development should be rotated before final submission.
