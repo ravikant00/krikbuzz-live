@@ -1,5 +1,7 @@
-export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-export const WS_URL = import.meta.env.VITE_WS_URL || 'ws://localhost:5000/ws';
+const normalizeUrl = (raw, fallback) => (raw || fallback).trim().replace(/\/+$/, '');
+
+export const API_URL = normalizeUrl(import.meta.env.VITE_API_URL, 'http://localhost:5000/api');
+export const WS_URL = normalizeUrl(import.meta.env.VITE_WS_URL, 'ws://localhost:5000/ws');
 
 export const AUTH_TOKEN_KEY = 'krikbuzz_auth_token';
 export const AUTH_USER_KEY = 'krikbuzz_auth_user';

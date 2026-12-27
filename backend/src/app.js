@@ -21,6 +21,9 @@ export function createApp({
 } = {}) {
   const app = express();
 
+  // Trust the first reverse-proxy hop (Render/Railway/Fly/Nginx) so express-rate-limit
+  // reads real client IPs from X-Forwarded-For without sharing one bucket across users.
+  app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(helmet());
 
@@ -41,6 +44,11 @@ export function createApp({
 
   app.use(express.json({ limit: '100kb' }));
   app.use(express.urlencoded({ extended: false, limit: '100kb' }));
+
+  // Root status endpoint for default platform probes + mandatory health endpoint
+  app.get('/', (_req, res) => {
+    res.status(200).json({ status: 'ok', service: 'krikbuzz-live-api', health: '/api/health' });
+  });
 
   // Mandatory health endpoint — exact required response contract
   app.get('/api/health', (_req, res) => {

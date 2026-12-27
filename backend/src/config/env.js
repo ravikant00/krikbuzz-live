@@ -42,7 +42,7 @@ export function loadEnv(overrides = {}) {
 
   const data = parsed.data;
   const allowedOrigins = data.CLIENT_URL.split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   return {

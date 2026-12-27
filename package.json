@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "description": "Krikbuzz Live — Real-Time AI-Powered Cricket Match Centre",
   "scripts": {
     "dev": "node scripts/dev.mjs",
